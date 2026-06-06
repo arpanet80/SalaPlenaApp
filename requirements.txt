@@ -1,0 +1,8 @@
+# Sala Plena App - Requerimientos de ejecucion
+# Solo necesario si se ejecuta con Python directamente (sin PyInstaller)
+# Mínimo para ejecución (si el usuario tiene Python)
+
+PyQt6>=6.4.0
+PyYAML>=6.0
+requests>=2.28.0
+pyperclip>=1.8.2

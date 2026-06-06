@@ -1,0 +1,104 @@
+# ============================================
+# Python
+# ============================================
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# Byte-compiled / optimizado / DLL
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribucion / empaquetado
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+!SalaPlenaApp.spec  # Mantener el spec del proyecto
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ============================================
+# IDEs y Editores
+# ============================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm / IntelliJ
+.idea/
+*.iml
+*.iws
+
+# Sublime
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# Sistema Operativo
+# ============================================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ============================================
+# Proyecto Sala Plena App
+# ============================================
+
+# Datos locales (no subir a git)
+data/
+logs/
+local/
+*.db
+*.db-journal
+*.log
+
+# Configuracion con credenciales (cada dev tiene la suya)
+config/config.yaml
+!config/config.template.yaml  # Mantener ejemplo
+
+# Assets generados / binarios
+assets/*.ico
+assets/*.png
+assets/*.jpg
+!assets/.gitkeep  # Mantener carpeta vacia en git
+
+# Instalador generado
+installer/
+*.exe
+*.msi
+*.iss
+!setup.iss  # Mantener el script de Inno Setup
+
+# Archivos temporales
+*.tmp
+*.bak
+*.swp
+*~

@@ -1,0 +1,94 @@
+# ============================================
+# CONFIGURACIÓN - Sala Plena App
+# Tribunal Electoral Departamental de Potosí
+# ============================================
+# IMPORTANTE: Este archivo debe editarse antes del primer uso.
+# Ningún valor está hardcodeado en la aplicación.
+
+# --- Nextcloud ---
+nextcloud:
+  url: "https://nubeprivada.oep.org.bo"
+  username: ""
+  password: ""
+  webdav_path: ""  # se obtiene desde NextCloud > Configuraciones > webDAV
+  user_id: ""  # ID para WebDAV lo extraes desde webdav_path
+  base_path: "SalaPlena"            # Carpeta raíz en Nextcloud
+  ocs_api_path: "/ocs/v1.php/cloud/users"
+  verify_ssl: true                  # false solo en desarrollo local
+
+# --- Respaldo Institucional ---
+backup:
+  enabled: true
+  network_path: ""   # Ruta UNC Windows
+  verify_checksum: true
+  timeout_seconds: 300
+
+# --- Enlaces Compartidos ---
+sharing:
+  password_length: 12
+  password_use_symbols: false     # true = incluye !@#$% etc
+  link_expiry_days: 10            # Días DESPUÉS de la fecha de sesión
+  permissions: "read"             # "read" = solo lectura
+  allow_download: true            # Permitir descarga además de vista
+
+# --- Correo (Exchange) ---
+email:
+  enabled: true
+  smtp_host: ""
+  smtp_port: 25
+  smtp_user: ""
+  use_tls: false
+  from_name: "Secretaría de Sala Plena - TED Potosí"
+  subject_template: "[Sala Plena] {titulo} - {fecha}"
+  recipients:
+    - "lo.quesea@oep.org.bo"
+
+# --- WhatsApp Web ---
+whatsapp:
+  enabled: true
+  web_url: "https://web.whatsapp.com"
+  message_template: |
+    📋 *Sala Plena - {titulo}*
+    📅 Fecha: {fecha}
+
+    🔗 Enlace: {url}
+    🔑 Contraseña: {password}
+
+    Documentos disponibles para revisión.
+    Por favor no comparta este enlace.
+
+# --- Rotación de Espacio ---
+rotation:
+  enabled: true
+  check_on_startup: true
+  schedule_daily: true               # Verificar una vez al día
+  free_space_threshold_percent: 20   # Umbral para activar rotación
+  sessions_to_remove: 5              # Cuántas sesiones antiguas eliminar
+  verify_backup_before_delete: true
+  min_age_days: 15                   # No rotar sesiones más recientes de X días
+
+# --- Base de Datos ---
+database:
+  path: "data/salaplena.db"
+  backup_on_startup: true
+
+# --- Interfaz ---
+ui:
+  default_session_title: "Sala Plena Ordinaria"
+  date_format: "YYYY-MM-DD"
+  window_title: "Sala Plena - TED Potosí"
+  theme: "light"                    # "light" o "dark"
+
+# --- Rutas Locales ---
+paths:
+  #nextcloud_sync_folder: "C:\\Users\\dante.ibanez\\Nextcloud\\SalaPlena"         # Ej: C:\Users\Secretaria\Nextcloud\SalaPlena
+  nextcloud_sync_folder: ""         # Ej: C:\Users\Secretaria\Nextcloud\SalaPlena
+  logs: "logs"
+  temp: "temp"
+
+# --- Logging ---
+logging:
+  level: "INFO"                     # DEBUG, INFO, WARNING, ERROR
+  max_file_size_mb: 10
+  max_backup_files: 5
+  console_output: true

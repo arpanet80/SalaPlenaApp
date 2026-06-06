@@ -1,0 +1,29 @@
+# ============================================
+# Sala Plena App - TED Potosi
+# Dependencias para entorno de ejecucion
+# ============================================
+
+# --- Core (GUI + Config + HTTP) ---
+PyQt6>=6.4.0
+PyYAML>=6.0
+requests>=2.28.0
+
+# --- Utilidades ---
+pyperclip>=1.8.2
+
+# --- Email (opcional, solo si se quiere NTLM nativo sin PowerShell) ---
+# ntlm-auth>=1.5.0
+
+# --- Outlook COM (opcional, solo si se quiere fallback sin PowerShell) ---
+# pywin32>=306
+
+# ============================================
+# Testing (instalar solo en desarrollo)
+# ============================================
+# pytest>=7.2.0
+# pytest-qt>=4.2.0
+
+# ============================================
+# Empaquetado (instalar en entorno de build)
+# ============================================
+pyinstaller>=5.13
